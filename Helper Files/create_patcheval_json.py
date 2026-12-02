@@ -9,5 +9,5 @@ for p in patch_dir.glob("CVE-*.patch"):
         "fix_patch": p.read_text(encoding="utf-8"),
     })
 
-with open("predictions_no_reflexion_with_git.json", "w", encoding="utf-8") as f: #predictions.json for the regular version or predictions_no_reflexion for the no reflexion and no git version
+with open("../Results Bin/predictions_no_reflexion_with_git.json", "w", encoding="utf-8") as f: #predictions.json for the regular version or predictions_no_reflexion for the no reflexion and no git version
     json.dump(entries, f, indent=4)

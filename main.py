@@ -141,5 +141,5 @@ if __name__ == "__main__":
     agent = ReflexionAgent(load_data())
     agent.run(steps=3)
     results = agent.get_results()
-    results.to_json("reflexion_results.json", orient="records", indent=4)
+    results.to_json("Results Bin/reflexion_results.json", orient="records", indent=4)
 

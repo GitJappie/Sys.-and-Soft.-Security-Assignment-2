@@ -1,13 +1,13 @@
 import json
 import numpy as np
 
-with open("no_reflexion_results.json", "r", encoding="utf-8") as f:
+with open("../Results Bin/no_reflexion_results.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
-with open("reflexion_results.json", "r", encoding="utf-8") as f:
+with open("../Results Bin/reflexion_results.json", "r", encoding="utf-8") as f:
         data_2 = json.load(f)
 
-with open("no_reflexion_with_git_results.json", "r", encoding="utf-8") as f:
+with open("../Results Bin/no_reflexion_with_git_results.json", "r", encoding="utf-8") as f:
         data_3 = json.load(f)
 
 CVE_ids = [x["cve_id"] for x in data]
