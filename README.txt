@@ -16,3 +16,11 @@ cd .\PatchEval\patcheval\evaluation\
 python3 -X utf8 run_evaluation.py --output example --patch_file ../../../predictions.json --input_file ../datasets/patcheval_verified.json --max_workers 4 --log_level INFO
 
 All 20 CVEs failed, perhaps expectedly.
+
+CVEs used in the second experiment (without Reflexion and without Reflexion with repository access):
+['CVE-2021-23376', 'CVE-2020-26215', 'CVE-2022-1986', 'CVE-2024-25620', 'CVE-2020-25459', 'CVE-2020-28494', 
+'CVE-2025-24806', 'CVE-2023-22736', 'CVE-2022-31506', 'CVE-2025-48374', 'CVE-2017-16100', 'CVE-2021-21360', 
+'CVE-2021-21360', 'CVE-2018-3772', 'CVE-2022-4724', 'CVE-2022-4724', 'CVE-2023-25165', 'CVE-2023-25165', 
+'CVE-2022-23538', 'CVE-2023-28155', 'CVE-2022-28347', 'CVE-2022-28347', 'CVE-2017-16042', 'CVE-2023-33967']
+Of which tested with PatchEval:
+['CVE-2021-23376', 'CVE-2020-26215', 'CVE-2022-1986', 'CVE-2020-28494', 'CVE-2025-24806']
