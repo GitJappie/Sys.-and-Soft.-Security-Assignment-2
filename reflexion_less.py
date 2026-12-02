@@ -94,30 +94,6 @@ class ReflexionAgent:
             self.responses[i].append(response)
             print(f"Snippet: {row['snippet']}\nChanged Code: {changed_code}\n")
 
-    def reflexion_step(self, s: int):
-        for i, row in self.data.iterrows():
-            if row["changed_code"] is None or len(self.feedback[i]) > s:
-                continue
-            else:
-                prompt = f"""
-                You are a security expert. Someone has previously attempted to fix a vulnerability in the following code snippet in {row['programming_language']}:
-                {row['snippet']}
-                The attempt to fix it was as follows:
-                {self.responses[i][-1]}
-                The fixed code snippet provided was:
-                {row['changed_code']}
-                Give feedback: what is correct, what is missing, and what could break functionality? 
-                """
-                response = call_llm(prompt)
-                self.feedback[i].append(response if response is not None else "(no feedback: LLM call failed)")
-
-    def run(self, steps: int = 3):
-        for step in range(steps):
-            print(f"Step {step + 1}/{steps}")
-            self.step(step)
-            if step < steps - 1:
-                self.reflexion_step(step)
-
     def get_results(self) -> pd.DataFrame:
         return self.data[["cve_id", "programming_language", "file_path", "start_line", "end_line", "snippet", "changed_code"]]
 
